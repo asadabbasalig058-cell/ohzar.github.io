@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Articles | OHZAR</title>
+    <link rel="canonical" href="https://asadabbasalig058-cell.github.io/ohzar.github.io/blog/">
+    <meta name="description" content="Explore fashion, lifestyle and beauty articles, inspiration and practical guides at OHZAR.">
+    <meta name="robots" content="index, follow">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        .blog-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 65px 24px 90px;
+        }
+
+        .blog-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .blog-heading h1 {
+            font-size: clamp(36px, 5vw, 58px);
+            margin-bottom: 14px;
+        }
+
+        .blog-heading p {
+            color: #777;
+            font-size: 16px;
+        }
+
+        .blog-tools {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .blog-search {
+            flex: 1;
+            min-width: 230px;
+        }
+
+        .blog-search input {
+            width: 100%;
+            padding: 14px 17px;
+            border: 1px solid #dedbd5;
+            background: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .blog-search input:focus {
+            border-color: #777;
+        }
+
+        .blog-filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .blog-filter {
+            padding: 11px 17px;
+            border: 1px solid #dedbd5;
+            background: transparent;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background .2s, color .2s;
+        }
+
+        .blog-filter:hover,
+        .blog-filter.active {
+            background: #242424;
+            color: #fff;
+            border-color: #242424;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px 25px;
+        }
+
+        .blog-card {
+            min-width: 0;
+        }
+
+        .blog-card[hidden] {
+            display: none;
+        }
+
+        .blog-card img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+            margin-bottom: 18px;
+        }
+
+        .blog-category {
+            color: #8a735c;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .blog-card h2 {
+            font-size: 23px;
+            line-height: 1.35;
+            margin: 0 0 12px;
+        }
+
+        .blog-card p {
+            color: #777;
+            line-height: 1.7;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .blog-read {
+            color: #242424;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .blog-empty {
+            display: none;
+            text-align: center;
+            padding: 50px 10px;
+            color: #777;
+        }
+
+        .blog-empty.show {
+            display: block;
+        }
+
+        @media (max-width: 850px) {
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 560px) {
+            .blog-page {
+                padding: 45px 18px 65px;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .blog-tools {
+                align-items: stretch;
+            }
+
+            .blog-filters {
+                justify-content: center;
+            }
+
+            .blog-filter {
+                padding: 10px 13px;
+            }
+
+            .blog-card h2 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="announcement-bar">
+        Discover Your Style. Define Your Lifestyle.
+    </div>
+
+    <header class="site-header">
+        <div class="container header-container">
+
+            <a href="../index.html" class="logo">OHZAR</a>
+
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="Toggle navigation" aria-expanded="false">
+                ☰
+            </button>
+
+            <nav class="main-nav" id="main-nav">
+                <a href="../index.html">Home</a>
+                <a href="#fashion" data-blog-nav="fashion">Fashion</a>
+                <a href="#lifestyle" data-blog-nav="lifestyle">Lifestyle</a>
+                <a href="#beauty" data-blog-nav="beauty">Beauty</a>
+                <a href="	../about.html">About</a>
+                <a href="../contact.html">Contact</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="blog-page">
+
+        <section class="blog-heading">
+            <h1>Explore Our Journal</h1>
+            <p>Ideas, inspiration and practical guides for your everyday life.</p>
+        </section>
+
+        <section class="blog-tools" aria-label="Search and filter articles">
+
+            <div class="blog-search">
+                <input
+                    type="search"
+                    id="blog-search"
+                    placeholder="Search articles..."
+                    aria-label="Search articles">
+            </div>
+
+            <div class="blog-filters">
+                <button class="blog-filter active" data-filter="all">
+                    All Articles
+                </button>
+
+                <button class="blog-filter" id="fashion" data-filter="fashion">
+                    Fashion
+                </button>
+
+                <button class="blog-filter" id="lifestyle" data-filter="lifestyle">
+                    Lifestyle
+                </button>
+
+                <button class="blog-filter" id="beauty" data-filter="beauty">
+                    Beauty
+                </button>
+            </div>
+
+        </section>
+
+        <section class="blog-grid" id="blog-grid">
+
+            <article class="blog-card" data-category="fashion">
+                <img
+                    src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=80"
+                    alt="Fashionable outfits displayed in a clothing store"
+                    loading="lazy">
+
+                <span class="blog-category">Fashion</span>
+
+                <h2>How to Build a Timeless Wardrobe</h2>
+
+                <p>Learn how to create a versatile wardrobe with essential clothing pieces and timeless styling ideas.</p>
+
+                <a class="blog-read" href="posts/timeless-wardrobe.html">Read Article</a>
+            </article>
+
+            <article class="blog-card" data-category="lifestyle">
+                <img
+                    src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=800&q=80"
+                    alt="Minimal and organized home interior"
+                    loading="lazy">
+
+                <span class="blog-category">Lifestyle</span>
+
+                <h2>Simple Habits for a Better Daily Routine</h2>
+
+                <p>Explore practical habits that can help you organize your day and improve your everyday lifestyle.</p>
+
+                <a class="blog-read" href="posts/daily-routine.html">Read Article</a>
+            </article>
+
+            <article class="blog-card" data-category="beauty">
+                <img
+                    src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&q=80"
+                    alt="Beauty products and skincare essentials"
+                    loading="lazy">
+
+                <span class="blog-category">Beauty</span>
+
+                <h2>Everyday Skincare Essentials</h2>
+
+                <p>Discover the basics of a simple skincare routine and how to choose products for everyday care.</p>
+
+                <a class="blog-read" href="posts/skincare-essentials.html">Read Article</a>
+            </article>
+
+            <article class="blog-card" data-category="fashion">
+                <img
+                    src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80"
+                    alt="Carefully selected modern clothing"
+                    loading="lazy">
+
+                <span class="blog-category">Fashion</span>
+
+                <h2>Everyday Outfit Ideas That Always Work</h2>
+
+                <p>Find simple outfit combinations for different occasions without making your wardrobe complicated.</p>
+
+                <a class="blog-read" href="posts/everyday-outfits.html">Read Article</a>
+            </article>
+
+            <article class="blog-card" data-category="lifestyle">
+                <img
+                    src="https://images.unsplash.com/photo-1449247709967-d4461a6a6103?w=800&q=80"
+                    alt="Comfortable and thoughtfully designed living space"
+                    loading="lazy">
+
+                <span class="blog-category">Lifestyle</span>
+
+                <h2>Creating a Calm and Organized Home</h2>
+
+                <p>Practical ideas for making your living space cleaner, more organized and comfortable.</p>
+
+                <a class="blog-read" href="posts/organized-home.html">Read Article</a>
+            </article>
+
+            <article class="blog-card" data-category="beauty">
+                <img
+                    src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80"
+                    alt="Skincare products arranged on a surface"
+                    loading="lazy">
+
+                <span class="blog-category">Beauty</span>
+
+                <h2>Building a Simple Beauty Routine</h2>
+
+                <p>Understand the basics of a manageable beauty routine and make more informed product choices.</p>
+
+                <a class="blog-read" href="posts/beauty-routine.html">Read Article</a>
+            </article>
+
+        </section>
+
+        <div class="blog-empty" id="blog-empty">
+            <h2>No articles found</h2>
+            <p>Try another search term or category.</p>
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+
+            <p>© <span id="current-year"></span> OHZAR. All Rights Reserved.</p>
+
+            <div class="footer-links">
+                <a href="../about.html">About</a>
+                <a href="../contact.html">Contact</a>
+                <a href="../privacy-policy.html">Privacy Policy</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="../assets/js/script.js"></script>
+
+    <script>
+        const filterButtons = document.querySelectorAll(".blog-filter");
+        const cards = document.querySelectorAll(".blog-card");
+        const searchInput = document.getElementById("blog-search");
+        const emptyMessage = document.getElementById("blog-empty");
+
+        let selectedCategory = "all";
+
+        function filterArticles() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const category = card.dataset.category;
+                const text = card.textContent.toLowerCase();
+
+                const categoryMatch =
+                    selectedCategory === "all" ||
+                    category === selectedCategory;
+
+                const searchMatch = text.includes(searchTerm);
+
+                const showCard = categoryMatch && searchMatch;
+
+                card.hidden = !showCard;
+
+                if (showCard) {
+                    visibleCount++;
+                }
+            });
+
+            emptyMessage.classList.toggle("show", visibleCount === 0);
+        }
+
+        filterButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                filterButtons.forEach(item => item.classList.remove("active"));
+
+                button.classList.add("active");
+                selectedCategory = button.dataset.filter;
+
+                filterArticles();
+            });
+        });
+
+        searchInput.addEventListener("input", filterArticles);
+
+        document.querySelectorAll("[data-blog-nav]").forEach(link => {
+            link.addEventListener("click", event => {
+                event.preventDefault();
+
+                const category = link.dataset.blogNav;
+
+                const targetButton = document.querySelector(
+                    `.blog-filter[data-filter="${category}"]`
+                );
+
+                if (targetButton) {
+                    targetButton.click();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

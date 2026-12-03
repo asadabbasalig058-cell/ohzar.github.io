@@ -1,0 +1,8 @@
+
+User-agent: *
+Allow: /
+
+Disallow: /includes/
+Disallow: /data/
+
+Sitemap: https://asadabbasalig058-cell.github.io/ohzar.github.io/sitemap.xml
